@@ -3,6 +3,8 @@ package com.bank.wallet;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +21,8 @@ public class WalletRestController {
     }
 
     @PostMapping
-    public Wallet createWallet(@Valid @RequestBody Wallet wallet) throws WalletException {
-        return this.walletService.addWallet(wallet);
+    public ResponseEntity<Wallet> createWallet( @RequestBody Wallet wallet) throws WalletException {
+        return new ResponseEntity<>(this.walletService.addWallet(wallet), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
@@ -34,18 +36,18 @@ public class WalletRestController {
     }
 
     @PutMapping("/addFunds/{id}")
-    public Wallet addFunds(@PathVariable Integer id,@RequestParam Double amount) throws WalletNotFoundException,InvalidBalanceException {
-        return this.walletService.addFunds(id,amount);
+    public Wallet addFunds(@PathVariable Integer id, @RequestParam Double amount) throws WalletNotFoundException, InvalidBalanceException {
+        return this.walletService.addFunds(id, amount);
     }
 
     @PutMapping("/withdrawFunds/{id}")
-    public Wallet withdrawFunds(@PathVariable Integer id,@RequestParam Double amount) throws WalletNotFoundException,InvalidBalanceException {
-        return this.walletService.withdrawFunds(id,amount);
+    public Wallet withdrawFunds(@PathVariable Integer id, @RequestParam Double amount) throws WalletNotFoundException, InvalidBalanceException {
+        return this.walletService.withdrawFunds(id, amount);
     }
 
     @PutMapping("/transferFunds")
-    public List<Wallet> transferFunds (@RequestParam Double amount, @RequestParam Integer fromId, @RequestParam Integer toId) throws WalletNotFoundException,InvalidBalanceException {
-        return this.walletService.transferFunds(fromId,toId,amount);
+    public List<Wallet> transferFunds(@RequestParam Double amount, @RequestParam Integer fromId, @RequestParam Integer toId) throws WalletNotFoundException, InvalidBalanceException {
+        return this.walletService.transferFunds(fromId, toId, amount);
     }
 
     @DeleteMapping("/{id}")
